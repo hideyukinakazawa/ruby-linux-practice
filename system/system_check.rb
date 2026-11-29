@@ -398,7 +398,23 @@ system_status.each do |name, status|
 
         puts "#{row['recorded_at']} | Disk usage: #{usage_text} | #{row['disk_status']}"
       end
+    
+    warning_rows = rows.each.select do |row|
+      row["disk_status"] == "WARNING"
     end
+
+    puts
+    puts "--- Disk Warning History (up to 5 records) ---"
+
+    warning_rows.last(5).each do |row|
+      usage = row["disk_usage_percent"]
+      usage_text = usage.nil? || usage.empty? ? "取得失敗" : "#{usage}%"
+
+      puts "#{row['recorded_at']} | Disk usage: #{usage_text} | #{row['disk_status']}"
+    end
+
+    puts "WARNINGの記録はありません" if warning_rows.empty?
+  end
   rescue SystemCallError, IOError, CSV::MalformedCSVError => e
     warn "監視履歴の読み込みに失敗しました: #{e.message}"
   end
