@@ -382,7 +382,7 @@ system_status.each do |name, status|
 
   puts "Overall_status: #{overall_status}"
 
-  begin
+def show_disk_history(limit = 5)
     history_path = File.join(__dir__, "system_history.csv")
 
     File.open(history_path, "r") do |file|
@@ -390,9 +390,9 @@ system_status.each do |name, status|
       rows = CSV.read(file, headers: true)
 
       puts
-      puts "--- Recent Disk History (Up to 5 records) ---"
+      puts "--- Recent Disk History (Up to #{limit} records) ---"
 
-      rows.each.to_a.last(5).each do |row|
+      rows.each.to_a.last(limit).each do |row|
         usage = row["disk_usage_percent"]
         usage_text = usage.nil? || usage.empty? ? "取得失敗" : "#{usage}%"
 
@@ -404,9 +404,9 @@ system_status.each do |name, status|
     end
 
     puts
-    puts "--- Disk Warning History (up to 5 records) ---"
+    puts "--- Disk Warning History (up to #{limit} records) ---"
 
-    warning_rows.last(5).each do |row|
+    warning_rows.last(limit).each do |row|
       usage = row["disk_usage_percent"]
       usage_text = usage.nil? || usage.empty? ? "取得失敗" : "#{usage}%"
 
@@ -418,5 +418,8 @@ system_status.each do |name, status|
   rescue SystemCallError, IOError, CSV::MalformedCSVError => e
     warn "監視履歴の読み込みに失敗しました: #{e.message}"
   end
+
+show_disk_history
+
 
 
