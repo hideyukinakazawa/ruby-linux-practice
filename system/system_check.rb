@@ -4,6 +4,27 @@
 require "csv"
 puts "=== Raspberry Pi System Check ==="
 
+if ARGV.include?("--help") || ARGV.include?("-h")
+  puts "使い方: ruby system_check.rb[表示件数]"
+  puts
+  puts "表示件数には1以上の整数を指定できます。省略時は5件です"
+  puts
+  puts "例:"
+  puts " ruby system_check.rb # 履歴を5件表示"
+  puts " ruby system_check.rb 3 # 履歴を3件表示"
+  puts " ruby system_check.rb --help"
+  exit 0
+end
+
+history_limit_text = ARGV.fetch(0, "5")
+
+unless history_limit_text.match?(/\A[1-9][0-9]*\z/)
+  warn "履歴表示件数は1以上の整数で指定してください。例: ruby system_check.rb 3"
+  exit 1
+end
+
+history_limit = history_limit_text.to_i
+
 # --- Basic system information ---
 
 # ホスト名・実行ユーザー・稼働時間をLinuxコマンドから取得
@@ -419,7 +440,7 @@ def show_disk_history(limit = 5)
     warn "監視履歴の読み込みに失敗しました: #{e.message}"
   end
 
-show_disk_history
+show_disk_history(history_limit)
 
 
 
