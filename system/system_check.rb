@@ -137,7 +137,10 @@ def write_report(cpu_temperature,
                  system_message,
                  top_processes)
 
-    File.open("system_report.txt", "w") do |file|
+    report_path = File.join(__dir__, "system_report.txt")
+
+    File.open(report_path, "w") do |file|
+    
     generated_at = Time.now.strftime('%Y-%m-%d %H:%M:%S %z')
     puts "Report generated at: #{generated_at}"
     file.puts "Report generated at: #{generated_at}"
@@ -190,7 +193,10 @@ def write_report(cpu_temperature,
     file.puts "Overall status: #{overall_status}"
     file.puts "System message: #{system_message}"
   end
+
+  puts "Report saved to: #{report_path}"
 end
+
 
 # 各監視項目の状態からシステム全体の状態を判定する
 def overall_status_from(statuses)
