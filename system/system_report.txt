@@ -1,25 +1,25 @@
-Report generated at: 2026-12-06 18:38:43 +0900
+Report generated at: 2026-12-19 18:57:42 +0900
 
 --- System Summary ---
-CPU temperature: 36.0 C
+CPU temperature: 38.4 C
 Disk usage: 45%
-Memory usage: 73.3%
-Swap usage: 3.0%
+Memory usage: 62.6%
+Swap usage: 0.0%
 Load Average:
-1 min : 0.21
-5 min : 0.36
-15 min: 0.31
+1 min : 0.11
+5 min : 0.17
+15 min: 0.16
 
 --- Top Processes ---
-PID 3407 | ruby | CPU 94.1% | MEM 0.6% | STAT Sl+
-PID 1869 | MainThread | CPU 18.8% | MEM 42.5% | STAT Sl
-PID 1766 | code-fd90a6deb0 | CPU 2.5% | MEM 0.4% | STAT Sl
-PID 1824 | MainThread | CPU 1.4% | MEM 5.5% | STAT Sl
-PID 1886 | MainThread | CPU 0.5% | MEM 6.8% | STAT Sl
+PID 3835 | ruby | CPU 91.4% | MEM 0.6% | STAT Sl+
+PID 1868 | MainThread | CPU 8.2% | MEM 32.6% | STAT Sl
+PID 1752 | code-c1c08d4bc3 | CPU 1.4% | MEM 0.5% | STAT Sl
+PID 1825 | MainThread | CPU 1.0% | MEM 6.6% | STAT Sl
+PID 1888 | MainThread | CPU 0.4% | MEM 4.2% | STAT Sl
 CPU status: NORMAL
 Disk status: NORMAL
-Memory status: WARM
+Memory status: NORMAL
 Swap status: NORMAL
 SSH status: NORMAL
-Overall status: WARM
-System message: NOTICE: System Status is WARM. Please monitor the system.
+Overall status: NORMAL
+System message: OK: System Status is NORMAL.
